@@ -57,12 +57,12 @@ export default function Hero() {
     <section
       id="top"
       ref={root}
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28"
+      className="relative flex min-h-svh items-center overflow-hidden pt-28"
     >
       {/* Steel plate centerpiece with embossed logo */}
       <div className="pointer-events-none absolute right-[-16%] top-1/2 -translate-y-1/2 sm:right-[-6%] md:right-[3%]">
-        <div className="hero-disc relative h-[64vw] max-h-[660px] min-h-[300px] w-[64vw] min-w-[300px] max-w-[660px]">
-          <SteelPlate className="absolute inset-0 h-full w-full [filter:drop-shadow(0_30px_45px_rgba(20,25,30,0.22))]" />
+        <div className="hero-disc relative h-[64vw] max-h-165 min-h-75 w-[64vw] min-w-75 max-w-165">
+          <SteelPlate className="absolute inset-0 h-full w-full filter-[drop-shadow(0_30px_45px_rgba(20,25,30,0.22))]" />
           <div
             className="plate-logo absolute left-1/2 top-1/2 h-[27%] w-[27%] -translate-x-1/2 -translate-y-1/2"
             aria-hidden
@@ -80,7 +80,7 @@ export default function Hero() {
         </span>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 md:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-350 px-6 md:px-10">
         <p className="hero-eyebrow eyebrow mb-6">B2B Stainless Steel Manufacturer</p>
 
         <h1 className="hero-headline font-display display-xl max-w-[16ch] font-light">
@@ -151,7 +151,7 @@ export default function Hero() {
 
       <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex">
         <span className="text-[10px] uppercase tracking-[0.3em] text-steel-400">Scroll</span>
-        <span className="h-10 w-px animate-pulse bg-[var(--line-strong)]" />
+        <span className="h-10 w-px animate-pulse bg-(--line-strong)" />
       </div>
     </section>
   );

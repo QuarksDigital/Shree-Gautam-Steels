@@ -11,7 +11,7 @@ export default async function ProductRange() {
 
   return (
     <section id="products" className="bg-paper py-24 md:py-36">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+      <div className="mx-auto max-w-350 px-6 md:px-10">
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Reveal as="p" className="eyebrow mb-4">

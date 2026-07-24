@@ -91,10 +91,10 @@ export default function CraftStory() {
     <section id="craft" ref={root} className="relative overflow-hidden bg-ink text-paper">
       <div
         ref={track}
-        className="flex flex-col md:h-[100svh] md:w-max md:flex-row md:flex-nowrap"
+        className="flex flex-col md:h-svh md:w-max md:flex-row md:flex-nowrap"
       >
         {/* Intro */}
-        <div className="craft-panel flex min-h-[60svh] w-full flex-col justify-center px-6 md:h-full md:w-[52vw] md:max-w-[680px] md:flex-shrink-0 md:pl-20 md:pr-10">
+        <div className="craft-panel flex min-h-[60svh] w-full flex-col justify-center px-6 md:h-full md:w-[52vw] md:max-w-170 md:shrink-0 md:pl-20 md:pr-10">
           <div className="craft-inner max-w-xl">
             <p className="eyebrow mb-6 text-steel-400">The Process</p>
             <h2 className="font-display display-lg font-light">
@@ -115,7 +115,7 @@ export default function CraftStory() {
         {STEPS.map((s) => (
           <div
             key={s.n}
-            className="craft-panel relative flex min-h-[60svh] w-full flex-col justify-center border-t border-white/10 px-6 md:h-full md:w-[62vw] md:max-w-[860px] md:flex-shrink-0 md:border-l md:border-t-0 md:px-16"
+            className="craft-panel relative flex min-h-[60svh] w-full flex-col justify-center border-t border-white/10 px-6 md:h-full md:w-[62vw] md:max-w-215 md:shrink-0 md:border-l md:border-t-0 md:px-16"
           >
             <div className="craft-inner grid w-full gap-10 md:grid-cols-[1.05fr_0.95fr] md:items-center">
               <div>
@@ -156,7 +156,7 @@ export default function CraftStory() {
         ))}
 
         {/* Closing CTA */}
-        <div className="craft-panel flex min-h-[60svh] w-full flex-col justify-center border-t border-white/10 px-6 md:h-full md:w-[52vw] md:max-w-[640px] md:flex-shrink-0 md:border-l md:border-t-0 md:px-16 md:pr-20">
+        <div className="craft-panel flex min-h-[60svh] w-full flex-col justify-center border-t border-white/10 px-6 md:h-full md:w-[52vw] md:max-w-160 md:shrink-0 md:border-l md:border-t-0 md:px-16 md:pr-20">
           <div className="craft-inner max-w-md">
             <p className="eyebrow mb-6 text-steel-400">The Result</p>
             <h2 className="font-display display-lg font-light">
@@ -169,13 +169,13 @@ export default function CraftStory() {
             <div className="mt-10 flex flex-wrap gap-3">
               <a
                 href="#products"
-                className="inline-flex h-[52px] items-center rounded-full bg-paper px-6 text-sm font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex h-13 items-center rounded-full bg-paper px-6 text-sm font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5"
               >
                 Explore the range →
               </a>
               <a
                 href="#enquiry"
-                className="inline-flex h-[52px] items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-paper transition-colors hover:bg-white/10"
+                className="inline-flex h-13 items-center rounded-full border border-white/25 px-6 text-sm font-semibold text-paper transition-colors hover:bg-white/10"
               >
                 Request a quote
               </a>

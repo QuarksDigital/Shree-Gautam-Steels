@@ -35,8 +35,8 @@ const VALUES = [
 
 export default function WhyPartner() {
   return (
-    <section id="partner" className="border-y border-[var(--line)] bg-[var(--paper-2)] py-24 md:py-36">
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+    <section id="partner" className="border-y border-(--line) bg-(--paper-2) py-24 md:py-36">
+      <div className="mx-auto max-w-350 px-6 md:px-10">
         <div className="mb-16 max-w-3xl">
           <Reveal as="p" className="eyebrow mb-4">
             Why Partner With Us
@@ -46,7 +46,7 @@ export default function WhyPartner() {
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden border border-[var(--line)] bg-[var(--line)] md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-px overflow-hidden border border-(--line) bg-(--line) md:grid-cols-2 lg:grid-cols-3">
           {VALUES.map((v, i) => (
             <Reveal key={v.n} delay={(i % 3) * 90}>
               <div className="group h-full bg-paper p-8 transition-colors duration-500 hover:bg-ink hover:text-paper md:p-10">
