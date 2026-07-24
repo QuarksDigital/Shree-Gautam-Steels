@@ -3,7 +3,7 @@ import ProductGrid from "@/components/sections/ProductGrid";
 import Reveal from "@/components/ui/Reveal";
 
 /**
- * Server component — fetches products backend-first (logs pdtfb:1 / pdtfb:0)
+ * Server component - fetches products backend-first (logs pdtfb:1 / pdtfb:0)
  * and hands them to the interactive, filterable client grid.
  */
 export default async function ProductRange() {
@@ -22,7 +22,7 @@ export default async function ProductRange() {
             </Reveal>
           </div>
           <Reveal as="p" className="max-w-sm text-steel-600">
-            From flagship containers to triply cookware — every line is
+            From flagship containers to triply cookware - every line is
             available for bulk, private-label and export orders with defined
             MOQs and finish options.
           </Reveal>

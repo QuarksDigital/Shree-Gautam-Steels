@@ -8,7 +8,7 @@ export interface EnquiryPayload {
   interest: string;
   quantity: string;
   message: string;
-  /** Honeypot — must stay empty for real users. */
+  /** Honeypot - must stay empty for real users. */
   hp_token?: string;
 }
 

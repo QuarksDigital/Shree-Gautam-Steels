@@ -76,7 +76,7 @@ export default function Hero() {
           className="eyebrow block"
           style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
-          28.66°N · 77.16°E — Wazirpur, New Delhi
+          28.66°N · 77.16°E - Wazirpur, New Delhi
         </span>
       </div>
 
@@ -95,8 +95,8 @@ export default function Hero() {
         </h1>
 
         <p className="hero-sub mt-8 max-w-md text-base leading-relaxed text-steel-600 md:text-lg">
-          Four decades of precision stainless steel — cookware, serveware,
-          storage and thalis — manufactured in Delhi for wholesale, retail and
+          Four decades of precision stainless steel - cookware, serveware,
+          storage and thalis - manufactured in Delhi for wholesale, retail and
           export partners worldwide.
         </p>
 

@@ -5,7 +5,7 @@ import type { Product } from "@/types/product";
 
 /**
  * Premium product card. Loads the real product photo and gracefully falls back
- * to a brushed-steel placeholder if the image can't load — so the grid always
+ * to a brushed-steel placeholder if the image can't load - so the grid always
  * looks intentional. A soft shine sweeps across the image on hover.
  */
 export default function ProductCard({ product }: { product: Product }) {

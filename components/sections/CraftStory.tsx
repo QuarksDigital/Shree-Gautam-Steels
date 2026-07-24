@@ -16,7 +16,7 @@ const STEPS = [
   {
     n: "02",
     title: "Forming",
-    body: "Deep-draw presses and spinning lathes shape each vessel — consistent gauge, true circles, clean rims.",
+    body: "Deep-draw presses and spinning lathes shape each vessel - consistent gauge, true circles, clean rims.",
     chips: ["Deep-draw press", "Precision spinning", "True-circle rims"],
     image: `${CDN}/hf_20260722_093826_d5c77f50-42b5-4014-8c24-851fe03764e1.png`,
   },
@@ -102,7 +102,7 @@ export default function CraftStory() {
             </h2>
             <p className="mt-6 max-w-md text-steel-300">
               We are not a trading house. Every product is formed, bonded,
-              finished and inspected under one roof — the reason our partners
+              finished and inspected under one roof - the reason our partners
               trust our consistency at scale.
             </p>
             <p className="mt-10 text-xs uppercase tracking-[0.3em] text-steel-500">
@@ -163,7 +163,7 @@ export default function CraftStory() {
               Consistency, <span className="italic">at scale</span>.
             </h2>
             <p className="mt-6 text-steel-300">
-              The same process, every batch, every order — from a hundred units
+              The same process, every batch, every order - from a hundred units
               to a full container.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">

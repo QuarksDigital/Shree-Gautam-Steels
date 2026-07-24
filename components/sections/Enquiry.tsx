@@ -18,7 +18,7 @@ export default function Enquiry() {
     interest: "",
     quantity: "",
     message: "",
-    hp_token: "", // honeypot — must stay empty
+    hp_token: "", // honeypot - must stay empty
   });
 
   const update =

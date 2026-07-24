@@ -4,7 +4,7 @@ const VALUES = [
   {
     n: "01",
     title: "OEM & Private Label",
-    body: "Manufacture under your brand — custom stamping, laser marking, bespoke packaging and finish specs.",
+    body: "Manufacture under your brand - custom stamping, laser marking, bespoke packaging and finish specs.",
   },
   {
     n: "02",
@@ -14,7 +14,7 @@ const VALUES = [
   {
     n: "03",
     title: "Consistent Quality",
-    body: "Batch-level QC on gauge, seal, dimension and finish. What you approve is what ships — every time.",
+    body: "Batch-level QC on gauge, seal, dimension and finish. What you approve is what ships - every time.",
   },
   {
     n: "04",

@@ -17,7 +17,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Shree Gautam Enterprises — Stainless Steel, Engineered Since 1981",
+  title: "Shree Gautam Enterprises - Stainless Steel, Engineered Since 1981",
   description:
     "B2B manufacturer of premium stainless steel cookware, serveware, storage, thalis and spice boxes. Wazirpur, New Delhi. OEM & private-label, bulk supply, export-ready.",
   keywords: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     "OEM stainless steel India",
   ],
   openGraph: {
-    title: "Shree Gautam Enterprises — Stainless Steel, Engineered Since 1981",
+    title: "Shree Gautam Enterprises - Stainless Steel, Engineered Since 1981",
     description:
       "Premium stainless steel manufacturing for B2B, wholesale and export. Since 1981.",
     type: "website",
