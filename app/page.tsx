@@ -12,6 +12,7 @@ import Enquiry from "@/components/sections/Enquiry";
 export default function Home() {
   return (
     <>
+    <div className="select-none">
       <Header />
       <main>
         <Hero />
@@ -24,6 +25,7 @@ export default function Home() {
         <Enquiry />
       </main>
       <Footer />
+      </div>
     </>
   );
 }

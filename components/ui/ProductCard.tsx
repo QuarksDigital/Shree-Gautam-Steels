@@ -11,6 +11,14 @@ import type { Product } from "@/types/product";
 export default function ProductCard({ product }: { product: Product }) {
   const [imgOk, setImgOk] = useState(true);
 
+  const handleEnquireClick = () => {
+    window.dispatchEvent(
+      new CustomEvent("product:enquire", {
+        detail: { category: product.category, name: product.name },
+      })
+    );
+  };
+
   return (
     <article
       data-cursor
@@ -46,7 +54,7 @@ export default function ProductCard({ product }: { product: Product }) {
               <dt className="text-steel-400">Material</dt>
               <dd className="mt-0.5">{product.specs.material}</dd>
             </div>
-            <div>
+            <div> 
               <dt className="text-steel-400">MOQ</dt>
               <dd className="mt-0.5">{product.moq} units</dd>
             </div>
@@ -79,6 +87,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <p className="mt-1 text-sm text-steel-500">{product.tagline}</p>
         <a
           href="#enquiry"
+          onClick={handleEnquireClick}
           className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink"
         >
           Enquire

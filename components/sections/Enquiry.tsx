@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { PRODUCT_CATEGORIES } from "@/types/product";
 import { CONTACT } from "@/lib/contact";
 import { submitEnquiry } from "@/lib/enquiry";
@@ -25,6 +25,20 @@ export default function Enquiry() {
     (key: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [key]: e.target.value }));
+
+    useEffect(() => {
+  function handleEnquire(e: Event) {
+    const { category, name } = (e as CustomEvent<{ category: string; name: string }>).detail;
+    setForm((f) => ({
+      ...f,
+      interest: category ?? f.interest,
+      message: name ?? f.message,
+    }));
+  }
+
+  window.addEventListener("product:enquire", handleEnquire);
+  return () => window.removeEventListener("product:enquire", handleEnquire);
+}, []);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
