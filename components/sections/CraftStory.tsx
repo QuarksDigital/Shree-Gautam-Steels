@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3Fx5a7baRpsLLM7dpzLApIYsyKU";
@@ -139,12 +140,12 @@ export default function CraftStory() {
               </div>
               <div>
                 <div className="sheen-sweep relative aspect-square w-full max-w-xs overflow-hidden rounded-2xl bg-steel-800">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={s.image}
-                    alt={s.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
+                    alt={`${s.title} — stage ${s.n} of stainless steel manufacturing at Shree Gautam Enterprises, New Delhi`}
+                    fill
+                    sizes="(min-width: 768px) 320px, 80vw"
+                    className="object-cover"
                   />
                   <span className="absolute bottom-4 left-4 z-10 rounded-full bg-black/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
                     Stage {s.n}

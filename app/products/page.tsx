@@ -1,57 +1,151 @@
-import { getProducts } from '@/lib/product-service';
+import type { Metadata } from "next";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import ProductGrid from "@/components/sections/ProductGrid";
+import JsonLd from "@/components/seo/JsonLd";
+import { getProducts } from "@/lib/product-service";
+import { SITE } from "@/lib/site";
+import {
+  breadcrumbSchema,
+  graph,
+  productListSchema,
+  webPageSchema,
+} from "@/lib/seo";
+import { PRODUCT_CATEGORIES } from "@/types/product";
+import Link from "next/link";
 
-/**
- * Temporary verification page for the product data layer.
- * Visiting /products triggers a backend-first fetch; watch the server console for
- *   pdtfb:1  (served from backend)  or  pdtfb:0  (served from fallback).
- * This page will be replaced by the designed product section in the full build.
- */
-export const dynamic = 'force-dynamic';
+const TITLE =
+  "Stainless Steel Product Range — Cookware, Serveware, Storage, Thalis & Spice Boxes";
+const DESCRIPTION =
+  "Browse the full Shree Gautam Enterprises catalogue: triply stainless steel cookware, serving bowl sets, kitchen storage containers, bhojan thalis and seven-cup masala spice boxes. Manufactured in New Delhi for wholesale, OEM, private-label and export orders with defined MOQs.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/products" },
+  keywords: [
+    "stainless steel product catalogue",
+    "triply cookware wholesale",
+    "stainless steel storage containers bulk",
+    "bhojan thali manufacturer",
+    "masala dabba wholesale",
+    "stainless steel serveware supplier",
+  ],
+  openGraph: {
+    type: "website",
+    url: `${SITE.url}/products`,
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: SITE.name,
+    locale: SITE.locale,
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
 
 export default async function ProductsPage() {
   const products = await getProducts();
 
-  return (
-    <main className="mx-auto max-w-6xl px-6 py-20">
-      <p className="text-xs uppercase tracking-[0.3em] text-neutral-400">
-        Shree Gautam Enterprises · Est. 1981
-      </p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight text-neutral-900">
-        Product Range
-      </h1>
-      <p className="mt-2 text-sm text-neutral-500">
-        {products.length} products loaded. (Data-source signal is printed to the server
-        console as <code>pdtfb:1</code> / <code>pdtfb:0</code>.)
-      </p>
+  const categoryCounts = PRODUCT_CATEGORIES.map((category) => ({
+    category,
+    count: products.filter((p) => p.category === category).length,
+  })).filter((c) => c.count > 0);
 
-      <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((p) => (
-          <article key={p.id} className="bg-white p-6">
-            <div className="flex items-start justify-between gap-3">
-              <span className="text-[10px] uppercase tracking-widest text-neutral-400">
-                {p.category}
-              </span>
-              {p.featured && (
-                <span className="rounded-full border border-neutral-300 px-2 py-0.5 text-[10px] uppercase tracking-widest text-neutral-500">
-                  Featured
-                </span>
-              )}
-            </div>
-            <h2 className="mt-3 text-lg font-medium text-neutral-900">{p.name}</h2>
-            <p className="mt-1 text-sm text-neutral-500">{p.tagline}</p>
-            <dl className="mt-4 space-y-1 text-xs text-neutral-500">
-              <div className="flex justify-between gap-4">
-                <dt>Material</dt>
-                <dd className="text-right text-neutral-700">{p.specs.material}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>MOQ</dt>
-                <dd className="text-right text-neutral-700">{p.moq} units</dd>
-              </div>
+  const breadcrumb = breadcrumbSchema("/products", [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+  ]);
+
+  return (
+    <div>
+      <Header />
+
+      <main id="main">
+        {/* Page head */}
+        <section className="border-b border-(--line) bg-paper pb-16 pt-40 md:pb-20 md:pt-48">
+          <div className="mx-auto max-w-350 px-6 md:px-10">
+            <nav aria-label="Breadcrumb" className="mb-8">
+              <ol className="flex flex-wrap items-center gap-2 text-xs text-steel-500">
+                <li>
+                  <Link href="/" className="transition-colors hover:text-ink">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-ink">
+                  Products
+                </li>
+              </ol>
+            </nav>
+
+            <p className="eyebrow mb-5">The Complete Range</p>
+            <h1 className="font-display display-lg max-w-[16ch] font-light">
+              Stainless steel, <span className="italic">catalogued</span>.
+            </h1>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-steel-600 md:text-lg">
+              {products.length} stainless steel lines manufactured at our
+              Wazirpur Industrial Area works in New Delhi — triply cookware,
+              serveware, kitchen storage, bhojan thalis and masala spice boxes.
+              Every line is available for bulk, private-label and export orders
+              with defined MOQs and finish options.
+            </p>
+
+            <dl className="mt-12 flex flex-wrap gap-x-12 gap-y-6">
+              {categoryCounts.map(({ category, count }) => (
+                <div key={category}>
+                  <dt className="eyebrow text-steel-500">{category}</dt>
+                  <dd className="mt-1 font-display text-3xl font-light">
+                    {count}
+                  </dd>
+                </div>
+              ))}
             </dl>
-          </article>
-        ))}
-      </div>
-    </main>
+          </div>
+        </section>
+
+        {/* Grid */}
+        <section className="bg-paper py-16 md:py-24" aria-label="Product catalogue">
+          <div className="mx-auto max-w-350 px-6 md:px-10">
+            <ProductGrid products={products} />
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="border-t border-(--line) bg-(--paper-2) py-20 md:py-28">
+          <div className="mx-auto flex max-w-350 flex-col items-start justify-between gap-8 px-6 md:flex-row md:items-center md:px-10">
+            <div>
+              <h2 className="font-display text-3xl font-light md:text-5xl">
+                Need pricing on a full line?
+              </h2>
+              <p className="mt-3 max-w-lg text-steel-600">
+                Send us the categories, quantities and finish you need — we
+                respond with a quotation and lead times.
+              </p>
+            </div>
+            <Link
+              href="/#enquiry"
+              className="inline-flex h-14 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-8 text-sm font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5"
+            >
+              Request a Quote <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+
+      <JsonLd
+        id="ld-products"
+        data={graph(
+          webPageSchema({
+            path: "/products",
+            name: TITLE,
+            description: DESCRIPTION,
+            breadcrumbId: breadcrumb["@id"],
+          }),
+          breadcrumb,
+          productListSchema(products),
+        )}
+      />
+    </div>
   );
 }

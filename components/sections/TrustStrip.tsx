@@ -28,6 +28,7 @@ export default function TrustStrip() {
               <CountUp
                 to={s.to}
                 suffix={s.suffix ?? ""}
+                plain={s.isYear}
                 duration={s.isYear ? 1200 : 1800}
               />
             </div>

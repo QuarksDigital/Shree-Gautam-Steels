@@ -4,6 +4,7 @@ import { useState, useEffect, type FormEvent } from "react";
 import { PRODUCT_CATEGORIES } from "@/types/product";
 import { CONTACT } from "@/lib/contact";
 import { submitEnquiry } from "@/lib/enquiry";
+import { takeEnquiryHandoff } from "@/lib/enquiry-handoff";
 import Reveal from "@/components/ui/Reveal";
 
 export default function Enquiry() {
@@ -26,19 +27,35 @@ export default function Enquiry() {
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [key]: e.target.value }));
 
-    useEffect(() => {
-  function handleEnquire(e: Event) {
-    const { category, name } = (e as CustomEvent<{ category: string; name: string }>).detail;
+  useEffect(() => {
+    function handleEnquire(e: Event) {
+      const { category, name } = (
+        e as CustomEvent<{ category: string; name: string }>
+      ).detail;
+      setForm((f) => ({
+        ...f,
+        interest: category ?? f.interest,
+        message: name ?? f.message,
+      }));
+    }
+
+    window.addEventListener("product:enquire", handleEnquire);
+    return () => window.removeEventListener("product:enquire", handleEnquire);
+  }, []);
+
+  // Pick up a product selected on a /products page before navigating here.
+  // sessionStorage is a browser-only API, so this genuinely has to run after
+  // mount — reading it during render would break server rendering.
+  useEffect(() => {
+    const handoff = takeEnquiryHandoff();
+    if (!handoff) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm((f) => ({
       ...f,
-      interest: category ?? f.interest,
-      message: name ?? f.message,
+      interest: handoff.category,
+      message: f.message || `Enquiry about: ${handoff.name}`,
     }));
-  }
-
-  window.addEventListener("product:enquire", handleEnquire);
-  return () => window.removeEventListener("product:enquire", handleEnquire);
-}, []);
+  }, []);
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -148,15 +165,15 @@ export default function Enquiry() {
               />
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <input required placeholder="Company name" value={form.company} onChange={update("company")} className={field} disabled={sending} />
-                <input required placeholder="Your name" value={form.name} onChange={update("name")} className={field} disabled={sending} />
+                <input required name="company" autoComplete="organization" aria-label="Company name" placeholder="Company name" value={form.company} onChange={update("company")} className={field} disabled={sending} />
+                <input required name="name" autoComplete="name" aria-label="Your name" placeholder="Your name" value={form.name} onChange={update("name")} className={field} disabled={sending} />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <input required type="email" placeholder="Email" value={form.email} onChange={update("email")} className={field} disabled={sending} />
-                <input required placeholder="Phone" value={form.phone} onChange={update("phone")} className={field} disabled={sending} />
+                <input required name="email" type="email" inputMode="email" autoComplete="email" aria-label="Email address" placeholder="Email" value={form.email} onChange={update("email")} className={field} disabled={sending} />
+                <input required name="phone" type="tel" inputMode="tel" autoComplete="tel" aria-label="Phone number" placeholder="Phone" value={form.phone} onChange={update("phone")} className={field} disabled={sending} />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <select required value={form.interest} onChange={update("interest")} className={field} disabled={sending}>
+                <select required name="interest" aria-label="Product interest" value={form.interest} onChange={update("interest")} className={field} disabled={sending}>
                   <option value="" disabled>
                     Product interest
                   </option>
@@ -167,10 +184,12 @@ export default function Enquiry() {
                   ))}
                   <option value="Multiple / Custom">Multiple / Custom</option>
                 </select>
-                <input placeholder="Est. quantity (units)" value={form.quantity} onChange={update("quantity")} className={field} disabled={sending} />
+                <input name="quantity" inputMode="numeric" aria-label="Estimated quantity in units" placeholder="Est. quantity (units)" value={form.quantity} onChange={update("quantity")} className={field} disabled={sending} />
               </div>
               <textarea
                 rows={4}
+                name="message"
+                aria-label="Tell us about your requirement"
                 placeholder="Tell us about your requirement"
                 value={form.message}
                 onChange={update("message")}
