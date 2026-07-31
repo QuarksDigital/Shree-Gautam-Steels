@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { BRAND, SITE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";

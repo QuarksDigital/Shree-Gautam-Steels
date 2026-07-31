@@ -28,12 +28,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Fold www onto the bare canonical host so link equity is not split.
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.shreegautamsteel.net" }],
-        destination: "https://shreegautamsteel.net/:path*",
-        permanent: true,
-      },
+      // {
+      //   source: "/:path*",
+      //   has: [{ type: "host", value: "www.shreegautamsteel.net" }],
+      //   destination: "https://shreegautamsteel.net/:path*",
+      //   permanent: true,
+      // },
       // Likely-typed paths that would otherwise 404.
       { source: "/product", destination: "/products", permanent: true },
       { source: "/catalogue", destination: "/products", permanent: true },
