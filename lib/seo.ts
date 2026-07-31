@@ -20,7 +20,8 @@ export const PLACE_ID = absoluteUrl("/#place");
 
 const postalAddress: JsonLd = {
   "@type": "PostalAddress",
-  streetAddress: "Ground Floor, Shed 77, DSIDC Complex, Wazirpur Industrial Area",
+  streetAddress:
+    "Ground Floor, Shed 77, DSIDC Complex, Wazirpur Industrial Area",
   addressLocality: "New Delhi",
   addressRegion: "Delhi",
   postalCode: "110052",
@@ -170,7 +171,9 @@ export function breadcrumbSchema(
 }
 
 /** Parse "₹ 450 / Piece" into a numeric price + unit for Offer markup. */
-export function parsePrice(price?: string): { value: string; unit: string } | null {
+export function parsePrice(
+  price?: string,
+): { value: string; unit: string } | null {
   if (!price) return null;
   const match = price.match(/([\d,]+(?:\.\d+)?)/);
   if (!match) return null;
@@ -242,7 +245,10 @@ export function productSchema(product: Product): JsonLd {
   };
 }
 
-export function productListSchema(products: Product[], path = "/products"): JsonLd {
+export function productListSchema(
+  products: Product[],
+  path = "/products",
+): JsonLd {
   return {
     "@type": "ItemList",
     "@id": `${absoluteUrl(path)}#itemlist`,
@@ -275,7 +281,7 @@ export function offerCatalogSchema(products: Product[]): JsonLd {
         .map((p) => ({
           "@type": "Offer",
           itemOffered: {
-            "@type": "Product",
+            "@type": "Thing",
             name: p.name,
             url: absoluteUrl(`/products/${p.slug}`),
           },
@@ -284,7 +290,9 @@ export function offerCatalogSchema(products: Product[]): JsonLd {
   };
 }
 
-export function faqSchema(faqs: { question: string; answer: string }[]): JsonLd {
+export function faqSchema(
+  faqs: { question: string; answer: string }[],
+): JsonLd {
   return {
     "@type": "FAQPage",
     "@id": absoluteUrl("/#faq"),
