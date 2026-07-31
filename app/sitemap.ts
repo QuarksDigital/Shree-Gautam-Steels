@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
-      images: [absoluteUrl("/logo.png")],
+      images: [absoluteUrl("/icon.png")],
     },
     {
       url: absoluteUrl("/products"),
