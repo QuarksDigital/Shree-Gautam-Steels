@@ -11,9 +11,9 @@ export const CONTACT = {
     "Wazirpur Industrial Area",
     "New Delhi – 110052, Delhi, India",
   ],
-  phoneDisplay: "+91 79427 07780",
-  phoneDial: "+917942707780",
-  whatsapp: "917942707780", // international format, digits only
+  phoneDisplay: "+91 85956 42173",
+  phoneDial: "+918595642173",
+  whatsapp: "918595642173", // international format, digits only
   email: "sales@shreegautamsteel.com",
   established: "1981",
   gst: "GSTIN: 07ADBPJ8586E1ZE",

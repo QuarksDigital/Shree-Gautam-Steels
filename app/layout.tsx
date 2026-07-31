@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import MagneticCursor from "@/components/cursor/MagneticCursor";
 import JsonLd from "@/components/seo/JsonLd";
+import { CONTACT } from "@/lib/contact";
 import { SITE } from "@/lib/site";
 import {
   graph,
@@ -135,6 +136,31 @@ export default function RootLayout({
         </a>
         <MagneticCursor />
         <SmoothScroll>{children}</SmoothScroll>
+        <a
+          href={`https://wa.me/${CONTACT.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          className="fixed bottom-4 right-4 z-9998 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+        >
+          <svg
+            viewBox="0 0 32 32"
+            className="h-7 w-7 sm:h-8 sm:w-8"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M16 3.5a12.5 12.5 0 0 0-10.7 19L4 28l5.7-1.3A12.5 12.5 0 1 0 16 3.5Z"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M12.2 9.8c.3-.7.6-.7.9-.7h.8c.3 0 .6.2.7.5l1.1 2.5c.1.3.1.6-.1.8l-.8 1c-.2.2-.2.5 0 .7.7 1.2 1.7 2.2 2.9 2.9.2.1.5.1.7 0l1-.8c.2-.2.5-.2.8-.1l2.5 1.1c.3.1.5.4.5.7v.8c0 .3 0 .6-.7.9-.7.3-1.6.5-2.5.2-1.6-.5-3.5-1.7-5.4-3.6-1.9-1.9-3.1-3.8-3.6-5.4-.3-.9-.1-1.8.2-2.5Z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
         <JsonLd
           id="ld-global"
           data={graph(organizationSchema(), localBusinessSchema(), webSiteSchema())}
