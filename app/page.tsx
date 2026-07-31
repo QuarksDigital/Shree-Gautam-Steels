@@ -18,7 +18,6 @@ import {
   breadcrumbSchema,
   faqSchema,
   graph,
-  offerCatalogSchema,
   webPageSchema,
 } from "@/lib/seo";
 
@@ -62,7 +61,6 @@ export default async function Home() {
             breadcrumbId: breadcrumb["@id"],
           }),
           breadcrumb,
-          offerCatalogSchema(products),
           faqSchema([...FAQS]),
         )}
       />
