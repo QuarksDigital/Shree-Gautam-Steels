@@ -1,5 +1,5 @@
 /**
- * Buyer-facing FAQs. Rendered on the homepage and emitted as FAQPage JSON-LD —
+ * Buyer-facing FAQs. Rendered on the homepage and emitted as FAQPage JSON-LD -
  * these are the questions LLM answer engines quote most often, so the answers
  * are written to be self-contained and citable.
  */

@@ -7,7 +7,7 @@ import { useState } from "react";
  * Product photography with a brushed-steel fallback.
  *
  * Uses next/image so every photo ships width/height-derived aspect ratio,
- * responsive `srcset` and modern formats — which keeps CLS at zero and LCP low.
+ * responsive `srcset` and modern formats -which keeps CLS at zero and LCP low.
  * Both are Core Web Vitals that feed directly into Google's page experience
  * signals. If the remote CDN 404s we swap in the steel placeholder rather than
  * rendering a broken image.

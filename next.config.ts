@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 420, 640, 750, 828, 1080, 1200, 1920],
     imageSizes: [96, 128, 200, 256, 384],
-    // Cache optimised variants for a week — fewer origin hits, faster LCP.
+    // Cache optimised variants for a week -fewer origin hits, faster LCP.
     minimumCacheTTL: 604800,
   },
 

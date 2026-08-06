@@ -22,7 +22,7 @@ export default function ProductCard({ product }: { product: Product }) {
         JSON.stringify({ name: product.name, category: product.category }),
       );
     } catch {
-      // Storage unavailable — the enquiry form just opens empty.
+      // Storage unavailable -the enquiry form just opens empty.
     }
     window.dispatchEvent(
       new CustomEvent("product:enquire", {
@@ -40,7 +40,7 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="sheen-hover relative aspect-4/5 overflow-hidden bg-white">
         <ProductPhoto
           src={product.image}
-          alt={`${product.name} — ${product.specs.material} ${product.category.toLowerCase()} manufactured by Shree Gautam Enterprises, New Delhi`}
+          alt={`${product.name} -${product.specs.material} ${product.category.toLowerCase()} manufactured by Shree Gautam Enterprises, New Delhi`}
           fallbackLetter={product.name.charAt(0)}
         />
 
@@ -79,7 +79,10 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-xl font-normal">
-            <Link href={href} className="transition-colors hover:text-steel-700">
+            <Link
+              href={href}
+              className="transition-colors hover:text-steel-700"
+            >
               {product.name}
             </Link>
           </h3>

@@ -41,7 +41,8 @@ export default function MagneticCursor() {
     };
     const out = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
-      if (t.closest("a, button, [data-cursor]")) ring.classList.remove("is-hover");
+      if (t.closest("a, button, [data-cursor]"))
+        ring.classList.remove("is-hover");
     };
 
     window.addEventListener("mousemove", onMove);

@@ -19,12 +19,16 @@ export default function Enquiry() {
     interest: "",
     quantity: "",
     message: "",
-    hp_token: "", // honeypot - must stay empty
+    hp_token: "", // honeypot -must stay empty
   });
 
   const update =
     (key: keyof typeof form) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    (
+      e: React.ChangeEvent<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >,
+    ) =>
       setForm((f) => ({ ...f, [key]: e.target.value }));
 
   useEffect(() => {
@@ -45,7 +49,7 @@ export default function Enquiry() {
 
   // Pick up a product selected on a /products page before navigating here.
   // sessionStorage is a browser-only API, so this genuinely has to run after
-  // mount — reading it during render would break server rendering.
+  // mount -reading it during render would break server rendering.
   useEffect(() => {
     const handoff = takeEnquiryHandoff();
     if (!handoff) return;
@@ -85,8 +89,8 @@ export default function Enquiry() {
             Let&rsquo;s talk <span className="italic">volume</span>.
           </Reveal>
           <Reveal as="p" className="mt-6 max-w-md text-steel-600">
-            Tell us what you need and we&rsquo;ll come back with pricing, MOQ and
-            lead times. Prefer to talk now? Reach us directly.
+            Tell us what you need and we&rsquo;ll come back with pricing, MOQ
+            and lead times. Prefer to talk now? Reach us directly.
           </Reveal>
 
           <div className="mt-10 space-y-4">
@@ -104,7 +108,9 @@ export default function Enquiry() {
               className="flex items-center justify-between rounded-xl border border-(--line-strong) px-5 py-4 transition-colors hover:bg-ink hover:text-paper"
             >
               <span className="text-sm font-semibold">Call</span>
-              <span className="text-sm text-steel-500">{CONTACT.phoneDisplay}</span>
+              <span className="text-sm text-steel-500">
+                {CONTACT.phoneDisplay}
+              </span>
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
@@ -123,7 +129,9 @@ export default function Enquiry() {
               <div className="grid h-14 w-14 place-items-center rounded-full bg-ink text-paper">
                 ✓
               </div>
-              <h3 className="mt-6 font-display text-2xl font-light">Thank you.</h3>
+              <h3 className="mt-6 font-display text-2xl font-light">
+                Thank you.
+              </h3>
               <p className="mt-2 max-w-xs text-sm text-steel-500">
                 Your enquiry has been received. We typically respond within one
                 business day.
@@ -148,7 +156,12 @@ export default function Enquiry() {
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-4" autoComplete="off" noValidate>
+            <form
+              onSubmit={onSubmit}
+              className="grid gap-4"
+              autoComplete="off"
+              noValidate
+            >
               {/* Honeypot: hidden from real users; renamed so browsers won't autofill it */}
               <input
                 type="text"
@@ -161,19 +174,77 @@ export default function Enquiry() {
                 data-lpignore="true"
                 data-1p-ignore="true"
                 data-form-type="other"
-                style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  width: 1,
+                  height: 1,
+                  opacity: 0,
+                }}
               />
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <input required name="company" autoComplete="organization" aria-label="Company name" placeholder="Company name" value={form.company} onChange={update("company")} className={field} disabled={sending} />
-                <input required name="name" autoComplete="name" aria-label="Your name" placeholder="Your name" value={form.name} onChange={update("name")} className={field} disabled={sending} />
+                <input
+                  required
+                  name="company"
+                  autoComplete="organization"
+                  aria-label="Company name"
+                  placeholder="Company name"
+                  value={form.company}
+                  onChange={update("company")}
+                  className={field}
+                  disabled={sending}
+                />
+                <input
+                  required
+                  name="name"
+                  autoComplete="name"
+                  aria-label="Your name"
+                  placeholder="Your name"
+                  value={form.name}
+                  onChange={update("name")}
+                  className={field}
+                  disabled={sending}
+                />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <input required name="email" type="email" inputMode="email" autoComplete="email" aria-label="Email address" placeholder="Email" value={form.email} onChange={update("email")} className={field} disabled={sending} />
-                <input required name="phone" type="tel" inputMode="tel" autoComplete="tel" aria-label="Phone number" placeholder="Phone" value={form.phone} onChange={update("phone")} className={field} disabled={sending} />
+                <input
+                  required
+                  name="email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  aria-label="Email address"
+                  placeholder="Email"
+                  value={form.email}
+                  onChange={update("email")}
+                  className={field}
+                  disabled={sending}
+                />
+                <input
+                  required
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  aria-label="Phone number"
+                  placeholder="Phone"
+                  value={form.phone}
+                  onChange={update("phone")}
+                  className={field}
+                  disabled={sending}
+                />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
-                <select required name="interest" aria-label="Product interest" value={form.interest} onChange={update("interest")} className={field} disabled={sending}>
+                <select
+                  required
+                  name="interest"
+                  aria-label="Product interest"
+                  value={form.interest}
+                  onChange={update("interest")}
+                  className={field}
+                  disabled={sending}
+                >
                   <option value="" disabled>
                     Product interest
                   </option>
@@ -184,7 +255,16 @@ export default function Enquiry() {
                   ))}
                   <option value="Multiple / Custom">Multiple / Custom</option>
                 </select>
-                <input name="quantity" inputMode="numeric" aria-label="Estimated quantity in units" placeholder="Est. quantity (units)" value={form.quantity} onChange={update("quantity")} className={field} disabled={sending} />
+                <input
+                  name="quantity"
+                  inputMode="numeric"
+                  aria-label="Estimated quantity in units"
+                  placeholder="Est. quantity (units)"
+                  value={form.quantity}
+                  onChange={update("quantity")}
+                  className={field}
+                  disabled={sending}
+                />
               </div>
               <textarea
                 rows={4}
@@ -198,7 +278,10 @@ export default function Enquiry() {
               />
 
               {error && (
-                <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                <p
+                  className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700"
+                  role="alert"
+                >
                   {error}
                 </p>
               )}
@@ -211,8 +294,8 @@ export default function Enquiry() {
                 {sending ? "Sending…" : "Send Enquiry"}
               </button>
               <p className="text-center text-xs text-steel-400">
-                We respect your privacy. Details are used only to respond to your
-                enquiry.
+                We respect your privacy. Details are used only to respond to
+                your enquiry.
               </p>
             </form>
           )}

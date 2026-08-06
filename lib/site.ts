@@ -40,7 +40,7 @@ export const SITE = {
     "Shree Gautam Enterprises is a B2B stainless steel manufacturer in Wazirpur, New Delhi, established 1981. We supply triply cookware, serveware, kitchen storage containers, bhojan thalis and masala spice boxes for wholesale, OEM, private-label and export orders.",
 
   shortDescription:
-    "B2B stainless steel manufacturer in New Delhi since 1981 — triply cookware, serveware, storage, thalis and spice boxes for wholesale, OEM and export.",
+    "B2B stainless steel manufacturer in New Delhi since 1981 -triply cookware, serveware, storage, thalis and spice boxes for wholesale, OEM and export.",
 
   keywords: [
     "stainless steel manufacturer in Delhi",
@@ -63,7 +63,7 @@ export const SITE = {
   geo: { latitude: 28.69907, longitude: 77.17096 },
 
   /**
-   * Public profiles used for `sameAs` in structured data. Add or remove freely —
+   * Public profiles used for `sameAs` in structured data. Add or remove freely -
    * every entry here is emitted to Organization / LocalBusiness JSON-LD.
    */
   sameAs: [

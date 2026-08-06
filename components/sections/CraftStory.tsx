@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
-const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_3Fx5a7baRpsLLM7dpzLApIYsyKU";
+const CDN =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_3Fx5a7baRpsLLM7dpzLApIYsyKU";
 
 const STEPS = [
   {
@@ -17,7 +18,7 @@ const STEPS = [
   {
     n: "02",
     title: "Forming",
-    body: "Deep-draw presses and spinning lathes shape each vessel - consistent gauge, true circles, clean rims.",
+    body: "Deep-draw presses and spinning lathes shape each vessel -consistent gauge, true circles, clean rims.",
     chips: ["Deep-draw press", "Precision spinning", "True-circle rims"],
     image: `${CDN}/hf_20260722_093826_d5c77f50-42b5-4014-8c24-851fe03764e1.png`,
   },
@@ -69,27 +70,33 @@ export default function CraftStory() {
         },
       });
 
-      gsap.utils.toArray<HTMLElement>(".craft-panel").forEach((panel: HTMLElement) => {
-        const inner = panel.querySelector(".craft-inner");
-        if (!inner) return;
-        gsap.from(inner, {
-          opacity: 0,
-          y: 40,
-          duration: 0.6,
-          scrollTrigger: {
-            trigger: panel,
-            containerAnimation: tween,
-            start: "left 78%",
-          },
+      gsap.utils
+        .toArray<HTMLElement>(".craft-panel")
+        .forEach((panel: HTMLElement) => {
+          const inner = panel.querySelector(".craft-inner");
+          if (!inner) return;
+          gsap.from(inner, {
+            opacity: 0,
+            y: 40,
+            duration: 0.6,
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: tween,
+              start: "left 78%",
+            },
+          });
         });
-      });
     });
 
     return () => mm.revert();
   }, []);
 
   return (
-    <section id="craft" ref={root} className="relative overflow-hidden bg-ink text-paper">
+    <section
+      id="craft"
+      ref={root}
+      className="relative overflow-hidden bg-ink text-paper"
+    >
       <div
         ref={track}
         className="flex flex-col md:h-svh md:w-max md:flex-row md:flex-nowrap"
@@ -103,7 +110,7 @@ export default function CraftStory() {
             </h2>
             <p className="mt-6 max-w-md text-steel-300">
               We are not a trading house. Every product is formed, bonded,
-              finished and inspected under one roof - the reason our partners
+              finished and inspected under one roof -the reason our partners
               trust our consistency at scale.
             </p>
             <p className="mt-10 text-xs uppercase tracking-[0.3em] text-steel-500">
@@ -142,7 +149,7 @@ export default function CraftStory() {
                 <div className="sheen-sweep relative aspect-square w-full max-w-xs overflow-hidden rounded-2xl bg-steel-800">
                   <Image
                     src={s.image}
-                    alt={`${s.title} — stage ${s.n} of stainless steel manufacturing at Shree Gautam Enterprises, New Delhi`}
+                    alt={`${s.title} -stage ${s.n} of stainless steel manufacturing at Shree Gautam Enterprises, New Delhi`}
                     fill
                     sizes="(min-width: 768px) 320px, 80vw"
                     className="object-cover"
@@ -164,7 +171,7 @@ export default function CraftStory() {
               Consistency, <span className="italic">at scale</span>.
             </h2>
             <p className="mt-6 text-steel-300">
-              The same process, every batch, every order - from a hundred units
+              The same process, every batch, every order -from a hundred units
               to a full container.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">

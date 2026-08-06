@@ -6,7 +6,7 @@ import Link from "next/link";
 
 /**
  * Root-relative hrefs (not bare hashes) so the nav works identically from
- * `/products` and `/products/<slug>` — and so crawlers see real internal links
+ * `/products` and `/products/<slug>` -and so crawlers see real internal links
  * rather than same-page fragments.
  */
 const NAV = [
@@ -39,7 +39,7 @@ export default function Header() {
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 md:px-10">
         <Link
           href="/"
-          aria-label="Shree Gautam Enterprises — home"
+          aria-label="Shree Gautam Enterprises -home"
           className="group flex items-center gap-3"
           data-cursor
         >

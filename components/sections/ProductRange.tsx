@@ -17,14 +17,17 @@ export default function ProductRange({ products }: { products: Product[] }) {
             <Reveal as="p" className="eyebrow mb-4">
               The Range
             </Reveal>
-            <Reveal as="h2" className="font-display display-lg max-w-[14ch] font-light">
+            <Reveal
+              as="h2"
+              className="font-display display-lg max-w-[14ch] font-light"
+            >
               A catalogue built for <span className="italic">buyers</span>.
             </Reveal>
           </div>
           <Reveal as="p" className="max-w-sm text-steel-600">
-            From flagship containers to triply cookware - every line is
-            available for bulk, private-label and export orders with defined
-            MOQs and finish options.
+            From flagship containers to triply cookware -every line is available
+            for bulk, private-label and export orders with defined MOQs and
+            finish options.
           </Reveal>
         </div>
 

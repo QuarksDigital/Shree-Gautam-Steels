@@ -17,7 +17,7 @@ export default async function OpengraphImage({
     return renderOgImage({
       title: "Steel, engineered since 1981.",
       subtitle:
-        "B2B stainless steel manufacturing from Wazirpur, New Delhi — cookware, serveware, storage, thalis and spice boxes.",
+        "B2B stainless steel manufacturing from Wazirpur, New Delhi -cookware, serveware, storage, thalis and spice boxes.",
     });
   }
 

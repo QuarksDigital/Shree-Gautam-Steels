@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Shree Gautam Enterprises - Monochrome Steel Design System
+   Shree Gautam Enterprises -Monochrome Steel Design System
    ============================================================ */
 
 :root {
@@ -21,13 +21,18 @@
   --steel-800: #2a2f33;
   --steel-900: #17191b;
 
-  --line: rgba(10, 10, 10, 0.10);
+  --line: rgba(10, 10, 10, 0.1);
   --line-strong: rgba(10, 10, 10, 0.18);
 
   --steel-sheen: linear-gradient(
     135deg,
-    #e9ebed 0%, #c7ccd1 18%, #f6f7f8 34%,
-    #aab1b7 52%, #eef0f1 68%, #bcc2c8 84%, #dfe2e4 100%
+    #e9ebed 0%,
+    #c7ccd1 18%,
+    #f6f7f8 34%,
+    #aab1b7 52%,
+    #eef0f1 68%,
+    #bcc2c8 84%,
+    #dfe2e4 100%
   );
 
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -51,7 +56,9 @@
   --font-sans: var(--font-sans);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -65,19 +72,34 @@ body {
   overflow-x: hidden;
 }
 
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
 
 .font-display {
   font-family: var(--font-display);
   font-weight: 300;
   letter-spacing: -0.02em;
 }
-.text-balance { text-wrap: balance; }
+.text-balance {
+  text-wrap: balance;
+}
 
-.display-xl { font-size: clamp(2.75rem, 9vw, 9.5rem); line-height: 0.95; }
-.display-lg { font-size: clamp(2.25rem, 6vw, 5.5rem); line-height: 1; }
+.display-xl {
+  font-size: clamp(2.75rem, 9vw, 9.5rem);
+  line-height: 0.95;
+}
+.display-lg {
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  line-height: 1;
+}
 
 .eyebrow {
   font-family: var(--font-sans);
@@ -97,8 +119,13 @@ html.lenis, html.lenis body { height: auto; }
   animation: steel-shift 8s ease-in-out infinite;
 }
 @keyframes steel-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .steel-surface {
@@ -121,7 +148,10 @@ html.lenis, html.lenis body { height: auto; }
   pointer-events: none;
 }
 
-.sheen-sweep { position: relative; overflow: hidden; }
+.sheen-sweep {
+  position: relative;
+  overflow: hidden;
+}
 .sheen-sweep::before {
   content: "";
   position: absolute;
@@ -139,22 +169,34 @@ html.lenis, html.lenis body { height: auto; }
   animation: sweep 6s ease-in-out infinite;
 }
 @keyframes sweep {
-  0% { left: -60%; }
-  55%, 100% { left: 130%; }
+  0% {
+    left: -60%;
+  }
+  55%,
+  100% {
+    left: 130%;
+  }
 }
 
-.hairline { border-color: var(--line); }
+.hairline {
+  border-color: var(--line);
+}
 
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
-.reveal.is-in { opacity: 1; transform: none; }
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
 
-.cursor-dot, .cursor-ring {
+.cursor-dot,
+.cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
@@ -174,7 +216,10 @@ html.lenis, html.lenis body { height: auto; }
   height: 40px;
   border: 1px solid rgba(255, 255, 255, 0.6);
   transform: translate(-50%, -50%);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease;
 }
 .cursor-ring.is-hover {
   width: 64px;
@@ -182,7 +227,10 @@ html.lenis, html.lenis body { height: auto; }
   border-color: rgba(255, 255, 255, 0.9);
 }
 @media (hover: none), (pointer: coarse) {
-  .cursor-dot, .cursor-ring { display: none; }
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
 }
 
 .marquee {
@@ -191,37 +239,53 @@ html.lenis, html.lenis body { height: auto; }
   animation: marquee 32s linear infinite;
 }
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-::selection { background: var(--ink); color: var(--paper); }
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Embossed company logo, imprinted into the steel plate (uses logo alpha as mask) */
 .plate-logo {
   -webkit-mask: url("/logo.png") center / contain no-repeat;
-          mask: url("/logo.png") center / contain no-repeat;
+  mask: url("/logo.png") center / contain no-repeat;
   background: linear-gradient(150deg, #bfc4c9 0%, #dee2e5 52%, #cbd0d4 100%);
-  filter:
-    drop-shadow(0 1.5px 0.5px rgba(255, 255, 255, 0.92))
+  filter: drop-shadow(0 1.5px 0.5px rgba(255, 255, 255, 0.92))
     drop-shadow(0 -1px 0.75px rgba(0, 0, 0, 0.16));
   opacity: 0.92;
 }
 
 /* Keep the moving sheen purely decorative */
-.sheen-sweep::before { pointer-events: none; }
+.sheen-sweep::before {
+  pointer-events: none;
+}
 
 /* Hover-triggered shine sweep (used on product cards) */
-.sheen-hover { position: relative; overflow: hidden; }
+.sheen-hover {
+  position: relative;
+  overflow: hidden;
+}
 .sheen-hover::before {
   content: "";
   position: absolute;
@@ -244,9 +308,18 @@ html.lenis, html.lenis body { height: auto; }
   animation: sweep-once 1s ease-out forwards;
 }
 @keyframes sweep-once {
-  0% { left: -60%; opacity: 1; }
-  100% { left: 130%; opacity: 1; }
+  0% {
+    left: -60%;
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .group:hover .sheen-hover::before { animation: none; opacity: 0; }
+  .group:hover .sheen-hover::before {
+    animation: none;
+    opacity: 0;
+  }
 }

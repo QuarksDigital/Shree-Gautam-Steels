@@ -41,7 +41,9 @@ const SPEC_LABELS: Record<string, string> = {
   dimensions: "Dimensions",
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
@@ -49,11 +51,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // doesn't inherit the layout's `index, follow` and contradict the noindex
   // Next emits for the not-found boundary.
   if (!product) {
-    return { title: "Product not found", robots: { index: false, follow: true } };
+    return {
+      title: "Product not found",
+      robots: { index: false, follow: true },
+    };
   }
 
   const path = `/products/${product.slug}`;
-  const title = `${product.name} — ${product.category} Manufacturer & Supplier`;
+  const title = `${product.name} -${product.category} Manufacturer & Supplier`;
   const description = `${product.description} Manufactured by Shree Gautam Enterprises, New Delhi. MOQ ${product.moq} units${
     product.price ? `, from ${product.price}` : ""
   }. Available for wholesale, OEM, private-label and export.`;
@@ -95,7 +100,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3);
 
-  const specs = Object.entries(product.specs).filter(([, value]) => Boolean(value));
+  const specs = Object.entries(product.specs).filter(([, value]) =>
+    Boolean(value),
+  );
 
   const breadcrumb = breadcrumbSchema(path, [
     { name: "Home", path: "/" },
@@ -119,7 +126,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href="/products" className="transition-colors hover:text-ink">
+                  <Link
+                    href="/products"
+                    className="transition-colors hover:text-ink"
+                  >
                     Products
                   </Link>
                 </li>
@@ -135,7 +145,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               <div className="sheen-hover relative aspect-4/5 overflow-hidden border border-(--line) bg-white">
                 <ProductPhoto
                   src={product.image}
-                  alt={`${product.name} — ${product.specs.material} ${product.category.toLowerCase()} manufactured by Shree Gautam Enterprises, New Delhi`}
+                  alt={`${product.name} -${product.specs.material} ${product.category.toLowerCase()} manufactured by Shree Gautam Enterprises, New Delhi`}
                   fallbackLetter={product.name.charAt(0)}
                   priority
                   sizes="(min-width: 1024px) 45vw, 92vw"
@@ -255,14 +265,18 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       <div className="relative aspect-4/5 overflow-hidden bg-white">
                         <ProductPhoto
                           src={p.image}
-                          alt={`${p.name} — ${p.category.toLowerCase()} by Shree Gautam Enterprises`}
+                          alt={`${p.name} -${p.category.toLowerCase()} by Shree Gautam Enterprises`}
                           fallbackLetter={p.name.charAt(0)}
                           sizes="(min-width: 1024px) 30vw, 92vw"
                         />
                       </div>
                       <div className="flex flex-1 flex-col p-5">
-                        <h3 className="font-display text-xl font-normal">{p.name}</h3>
-                        <p className="mt-1 text-sm text-steel-500">{p.tagline}</p>
+                        <h3 className="font-display text-xl font-normal">
+                          {p.name}
+                        </h3>
+                        <p className="mt-1 text-sm text-steel-500">
+                          {p.tagline}
+                        </p>
                         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
                           View details
                           <span
