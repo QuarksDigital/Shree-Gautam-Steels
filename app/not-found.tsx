@@ -9,7 +9,7 @@ import Link from "next/link";
  * `robots` must be set explicitly: without it the root layout's `index, follow`
  * is inherited and sits alongside the `noindex` Next emits for the not-found
  * boundary, which is a conflicting signal. Overriding it here makes both tags
- * agree — noindex (so soft-404s never enter the index) and follow (so crawlers
+ * agree -noindex (so soft-404s never enter the index) and follow (so crawlers
  * keep discovering the links back into the site).
  */
 export const metadata: Metadata = {

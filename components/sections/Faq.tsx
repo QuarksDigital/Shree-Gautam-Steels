@@ -5,13 +5,16 @@ import Reveal from "@/components/ui/Reveal";
  * Buyer FAQs.
  *
  * Rendered as native <details>/<summary> so the answers are in the server HTML
- * whether or not the accordion is open — which is what gets them picked up for
+ * whether or not the accordion is open -which is what gets them picked up for
  * Google's FAQ treatment and quoted by answer engines. The matching FAQPage
  * JSON-LD is emitted from the homepage.
  */
 export default function Faq() {
   return (
-    <section id="faq" className="border-t border-(--line) bg-paper py-24 md:py-36">
+    <section
+      id="faq"
+      className="border-t border-(--line) bg-paper py-24 md:py-36"
+    >
       <div className="mx-auto grid max-w-350 gap-14 px-6 md:grid-cols-[0.8fr_1.2fr] md:px-10">
         <div>
           <Reveal as="p" className="eyebrow mb-4">
@@ -24,7 +27,7 @@ export default function Faq() {
             Before you <span className="italic">order</span>.
           </Reveal>
           <Reveal as="p" className="mt-6 max-w-sm text-steel-600">
-            MOQs, materials, private label and export — the answers buyers ask
+            MOQs, materials, private label and export -the answers buyers ask
             for most. Anything else, just ask.
           </Reveal>
         </div>

@@ -5,7 +5,7 @@ import { absoluteUrl, SITE } from "@/lib/site";
  * robots.txt
  *
  * Everything on this site is public marketing content, so the policy is
- * "allow all" — the explicit per-agent rules exist so that crawlers with
+ * "allow all" -the explicit per-agent rules exist so that crawlers with
  * stricter parsers (Yandex, Baidu, Naver) and the AI/answer-engine crawlers see
  * an unambiguous Allow directive rather than inferring one from the wildcard.
  */

@@ -14,16 +14,11 @@ import JsonLd from "@/components/seo/JsonLd";
 import { getProducts } from "@/lib/product-service";
 import { FAQS } from "@/lib/faqs";
 import { SITE } from "@/lib/site";
-import {
-  breadcrumbSchema,
-  faqSchema,
-  graph,
-  webPageSchema,
-} from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, graph, webPageSchema } from "@/lib/seo";
 
 /**
  * Title, description and the full Open Graph / Twitter block are inherited from
- * the root layout — only the canonical is route-specific. Re-declaring
+ * the root layout -only the canonical is route-specific. Re-declaring
  * `openGraph` here would replace the inherited object wholesale and drop
  * og:site_name / og:type / og:locale.
  */

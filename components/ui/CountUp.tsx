@@ -8,7 +8,7 @@ interface CountUpProps {
   prefix?: string;
   duration?: number;
   className?: string;
-  /** Render without thousands separators — use for years (1981, not 1,981). */
+  /** Render without thousands separators -use for years (1981, not 1,981). */
   plain?: boolean;
 }
 
@@ -18,7 +18,7 @@ interface CountUpProps {
  * The final number is what renders on the server, so crawlers and no-JS
  * visitors read the real figure instead of a placeholder zero. The count-up is
  * a purely visual enhancement driven through the DOM node rather than React
- * state — no re-render per animation frame, and no setState inside an effect.
+ * state -no re-render per animation frame, and no setState inside an effect.
  */
 export default function CountUp({
   to,
@@ -39,7 +39,8 @@ export default function CountUp({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
-    const format = (n: number) => (plain ? String(n) : n.toLocaleString("en-IN"));
+    const format = (n: number) =>
+      plain ? String(n) : n.toLocaleString("en-IN");
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

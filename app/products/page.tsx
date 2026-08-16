@@ -15,7 +15,7 @@ import { PRODUCT_CATEGORIES } from "@/types/product";
 import Link from "next/link";
 
 const TITLE =
-  "Stainless Steel Product Range — Cookware, Serveware, Storage, Thalis & Spice Boxes";
+  "Stainless Steel Product Range -Cookware, Serveware, Storage, Thalis & Spice Boxes";
 const DESCRIPTION =
   "Browse the full Shree Gautam Enterprises catalogue: triply stainless steel cookware, serving bowl sets, kitchen storage containers, bhojan thalis and seven-cup masala spice boxes. Manufactured in New Delhi for wholesale, OEM, private-label and export orders with defined MOQs.";
 
@@ -39,7 +39,11 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: SITE.locale,
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default async function ProductsPage() {
@@ -83,7 +87,7 @@ export default async function ProductsPage() {
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-steel-600 md:text-lg">
               {products.length} stainless steel lines manufactured at our
-              Wazirpur Industrial Area works in New Delhi — triply cookware,
+              Wazirpur Industrial Area works in New Delhi -triply cookware,
               serveware, kitchen storage, bhojan thalis and masala spice boxes.
               Every line is available for bulk, private-label and export orders
               with defined MOQs and finish options.
@@ -103,7 +107,10 @@ export default async function ProductsPage() {
         </section>
 
         {/* Grid */}
-        <section className="bg-paper py-16 md:py-24" aria-label="Product catalogue">
+        <section
+          className="bg-paper py-16 md:py-24"
+          aria-label="Product catalogue"
+        >
           <div className="mx-auto max-w-350 px-6 md:px-10">
             <ProductGrid products={products} />
           </div>
@@ -117,7 +124,7 @@ export default async function ProductsPage() {
                 Need pricing on a full line?
               </h2>
               <p className="mt-3 max-w-lg text-steel-600">
-                Send us the categories, quantities and finish you need — we
+                Send us the categories, quantities and finish you need -we
                 respond with a quotation and lead times.
               </p>
             </div>

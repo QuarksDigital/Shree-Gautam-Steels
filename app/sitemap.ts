@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      // No trailing slash — must match the canonical Next emits for `/`.
+      // No trailing slash -must match the canonical Next emits for `/`.
       url: SITE_URL,
       lastModified,
       changeFrequency: "weekly",
@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(product.image ? { images: [product.image] } : {}),
     }));
   } catch {
-    // A failed catalogue read must never break sitemap generation — search
+    // A failed catalogue read must never break sitemap generation -search
     // engines get the static routes and pick up products on the next crawl.
     productRoutes = [];
   }

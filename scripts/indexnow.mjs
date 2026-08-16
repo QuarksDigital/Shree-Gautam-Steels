@@ -4,7 +4,7 @@
  *
  * One POST tells Bing, Yandex, Seznam, Naver and Yep about changed URLs
  * immediately, instead of waiting for a crawl. Google does not participate in
- * IndexNow — for Google, submit the sitemap in Search Console once.
+ * IndexNow -for Google, submit the sitemap in Search Console once.
  *
  * Usage:
  *   node scripts/indexnow.mjs                 # submit every URL in the sitemap
@@ -45,7 +45,9 @@ async function main() {
     }),
   });
 
-  console.log(`IndexNow → ${res.status} ${res.statusText} (${urlList.length} URLs)`);
+  console.log(
+    `IndexNow → ${res.status} ${res.statusText} (${urlList.length} URLs)`,
+  );
   if (res.status >= 400) {
     console.error(await res.text());
     process.exit(1);

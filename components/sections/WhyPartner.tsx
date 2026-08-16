@@ -4,7 +4,7 @@ const VALUES = [
   {
     n: "01",
     title: "OEM & Private Label",
-    body: "Manufacture under your brand - custom stamping, laser marking, bespoke packaging and finish specs.",
+    body: "Manufacture under your brand -custom stamping, laser marking, bespoke packaging and finish specs.",
   },
   {
     n: "02",
@@ -14,7 +14,7 @@ const VALUES = [
   {
     n: "03",
     title: "Consistent Quality",
-    body: "Batch-level QC on gauge, seal, dimension and finish. What you approve is what ships - every time.",
+    body: "Batch-level QC on gauge, seal, dimension and finish. What you approve is what ships -every time.",
   },
   {
     n: "04",
@@ -35,7 +35,10 @@ const VALUES = [
 
 export default function WhyPartner() {
   return (
-    <section id="partner" className="border-y border-(--line) bg-(--paper-2) py-24 md:py-36">
+    <section
+      id="partner"
+      className="border-y border-(--line) bg-(--paper-2) py-24 md:py-36"
+    >
       <div className="mx-auto max-w-350 px-6 md:px-10">
         <div className="mb-16 max-w-3xl">
           <Reveal as="p" className="eyebrow mb-4">

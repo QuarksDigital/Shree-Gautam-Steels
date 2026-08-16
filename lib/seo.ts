@@ -7,7 +7,7 @@ import { PRODUCT_CATEGORIES } from "@/types/product";
  * Schema.org JSON-LD builders.
  *
  * Everything is emitted as a single `@graph` per page so nodes can cross-
- * reference each other by `@id` — this is what Google, Bing, Yandex and the
+ * reference each other by `@id` -this is what Google, Bing, Yandex and the
  * LLM crawlers (GPTBot, ClaudeBot, PerplexityBot) parse most reliably.
  */
 
@@ -45,7 +45,7 @@ const contactPoints: JsonLd[] = [
   },
 ];
 
-/** Organization node — the identity every other node points back to. */
+/** Organization node -the identity every other node points back to. */
 export function organizationSchema(): JsonLd {
   return {
     "@type": "Organization",
@@ -207,7 +207,7 @@ export function productSchema(product: Product): JsonLd {
     name: product.name,
     sku: product.id,
     description: product.description,
-    image: [product.image],
+    image: [product.image.startsWith("http") ? product.image : absoluteUrl(product.image)],
     url: absoluteUrl(path),
     category: product.category,
     material: product.specs.material,
@@ -252,7 +252,7 @@ export function productListSchema(
   return {
     "@type": "ItemList",
     "@id": `${absoluteUrl(path)}#itemlist`,
-    name: "Stainless Steel Product Range — Shree Gautam Enterprises",
+    name: "Stainless Steel Product Range -Shree Gautam Enterprises",
     numberOfItems: products.length,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: products.map((p, i) => ({

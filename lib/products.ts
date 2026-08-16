@@ -1,50 +1,161 @@
 import type { Product } from "@/types/product";
 
 /**
- * Frontend fallback catalogue (real products & images from shreegautamsteel.com).
- * Mirrors the MongoDB-backed API; shown when the backend is unreachable.
- */
-/**
- * Own product photography (white-background cutouts), served from the jsDelivr
- * CDN off the public GitHub repo. Optimised WebP, ~35–65 KB each.
+ * Frontend fallback catalogue.
+ *
+ * Every product below is a real, photographed Shree Gautam Steel item. Images
+ * are white-background cutouts (optimised WebP, ~35–65 KB) served from the
+ * jsDelivr CDN off the public GitHub repo:
  *   https://cdn.jsdelivr.net/gh/<owner>/<repo>@<branch>/<path>
+ *
+ * Shown when the backend API is unreachable; mirrors the MongoDB-backed API
+ * (see backend `src/data/products.ts`).
  */
-const CDN = "https://cdn.jsdelivr.net/gh/QuarksDigital/Shree-Gautam-Steels@main/public/images/products";
+const CDN =
+  "https://cdn.jsdelivr.net/gh/QuarksDigital/Shree-Gautam-Steels@main/public/images/products";
 
-// Real Shree Gautam Steel product shots.
-const IMG_TOPE = `${CDN}/steel-stockpot-tope.webp`;   // deep triply tope / casserole, side handles
-const IMG_TRIPLY = `${CDN}/triply-tope.webp`;         // straight-sided triply cooking pot
+const IMG_TOPE = `${CDN}/steel-stockpot-tope.webp`; // deep tope / stockpot, twin side handles
+const IMG_TRIPLY = `${CDN}/triply-tope.webp`; // straight-sided triply tope (size 24)
 const IMG_SAUCEPAN = `${CDN}/steel-saucepan-tadka.webp`; // saucepan / tadka pan, wire handle
-const IMG_FRYPAN = `${CDN}/steel-saucepan-tadka-2.webp`; // deep fry / tadka pan, wire handle
-const IMG_KADAI = `${CDN}/gautam-kadai.webp`;         // branded Gautam kadai, twin loop handles
+const IMG_FRYPAN = `${CDN}/steel-saucepan-tadka-2.webp`; // deeper tadka / fry pan, wire handle
+const IMG_KADAI = `${CDN}/gautam-kadai.webp`; // branded Gautam kadai, twin loop handles
 const IMG_KADAI_SHALLOW = `${CDN}/steel-kadai-shallow.webp`; // shallow kadai, twin loop handles
-const IMG_BOWL = `${CDN}/steel-serving-bowl.webp`;    // serving / mixing bowl
-
-// Remaining categories still use the IndiaMART placeholders until photographed.
-const C = "https://5.imimg.com/data5/SELLER/Default/2023/9/340982700/JY/WR/RC/2215651/stainless-steel-see-through-container-500x500.jpg";
-const S = "https://5.imimg.com/data5/SELLER/Default/2023/9/340981502/TB/CK/KW/2215651/stainless-steel-belly-spice-box-500x500.jpg";
-const P = "https://5.imimg.com/data5/SELLER/Default/2024/2/393511070/BD/HM/MI/2215651/6-in-1-compartment-plate-500x500.jpeg";
+const IMG_BOWL = `${CDN}/steel-serving-bowl.webp`; // deep serving / mixing bowl
 
 export const products: Product[] = [
-  { id: "sg-001", slug: "tri-ply-cookware", name: "Tri Ply Cookware", category: "Cookware", tagline: "Triply body, gas-ready, built for the line.", description: "Professional triply construction - stainless steel bonded over an aluminium core over stainless steel. Food-grade, warp-resistant, supplied with steel lid and handle.", image: IMG_KADAI, specs: { material: "Stainless Steel (Triply)", capacity: "5 L", finish: "Matte Finish" }, price: "₹ 450 / Piece", moq: 50, featured: true },
-  { id: "sg-002", slug: "triply-cookware-set", name: "Triply Cookware Set", category: "Cookware", tagline: "A four-piece triply set, induction and gas ready.", description: "Complete 4-piece triply cookware set for kitchens and premium retail lines. Even, edge-to-edge heat with no hot spots; dishwasher safe.", image: IMG_TRIPLY, specs: { material: "Stainless Steel (Triply)", capacity: "4-piece set", finish: "Mirror / Matte" }, price: "₹ 450 / Kg", moq: 50, featured: true },
-  { id: "sg-003", slug: "triply-ss-cookware", name: "Triply Ss Cookware", category: "Cookware", tagline: "Triply tadka pan range, induction compatible.", description: "Three-layer bonded cookware (steel-aluminium-steel) for even heating and efficient fuel use. Oven-safe, works on all stovetops including induction, no seasoning required.", image: IMG_TRIPLY, specs: { material: "Stainless Steel (Triply)", capacity: "1 L – 5 L", finish: "Outer Mirror, Inner Matte", dimensions: "20 – 30 cm" }, price: "₹ 400 / Kg", moq: 50, featured: false },
-  { id: "sg-004", slug: "tri-ply-stainless-steel-saucepan", name: "Tri Ply Stainless Steel Saucepan", category: "Cookware", tagline: "2.5 mm triply saucepan, mirror-finished.", description: "Heavy 2.5 mm triply saucepan with steel lid and handle, induction compatible, single pouring spout. Available across 14, 16 and 18 cm.", image: IMG_SAUCEPAN, specs: { material: "Stainless Steel (Triply)", gauge: "2.5 mm", capacity: "2.5 L", finish: "Mirror Finish", dimensions: "14 / 16 / 18 cm" }, price: "₹ 400 / Piece", moq: 50, featured: false },
-  { id: "sg-005", slug: "triply-fry-pan", name: "Triply Fry Pan", category: "Cookware", tagline: "Triply fry pan with steel lid.", description: "2.5 mm triply fry pan, induction compatible, stainless steel handle and steel lid. Dishwasher safe; offered in 20, 22 and 24 cm.", image: IMG_FRYPAN, specs: { material: "Stainless Steel (Triply)", gauge: "2.5 mm", finish: "Steel", dimensions: "20 / 22 / 24 cm" }, price: "₹ 450 / Piece", moq: 50, featured: false },
-  { id: "sg-006", slug: "triply-stainless-steel-casserole", name: "Triply Stainless Steel Casserole", category: "Cookware", tagline: "Triply casserole with steel lid - canteen-grade.", description: "Food-grade triply casserole / hot pot, offered as a graduated set of four with matching steel lids. Round form, side handles, built for volume service.", image: IMG_TOPE, specs: { material: "Stainless Steel (Triply)", capacity: "1.5 L – 5 L", finish: "Steel Finish", dimensions: "Set of 4" }, price: "₹ 450 / Piece", moq: 50, featured: true },
-  { id: "sg-007", slug: "triply-casserole-26cm", name: "Triply Casserole 26cm", category: "Cookware", tagline: "26 cm triply casserole, side-handled.", description: "5 L triply casserole with stainless steel lid and side handles, plain round design. Food-grade; supplied as a set of four.", image: IMG_KADAI_SHALLOW, specs: { material: "Stainless Steel (Triply)", capacity: "5 L", finish: "Steel Finish", dimensions: "26 cm · Set of 4" }, price: "₹ 450 / Piece", moq: 50, featured: false },
-  { id: "sg-008", slug: "stainless-steel-see-through-container-set", name: "Stainless Steel See Through Container Set", category: "Storage", tagline: "See-through storage, set of three.", description: "SS 202 round kitchen containers with see-through lids for grains, pulses and spices. Graduated set of three (200 / 350 / 500 ml).", image: C, specs: { material: "Stainless Steel 202", capacity: "200 / 350 / 500 ml", finish: "Mirror", dimensions: "Set of 3" }, price: "₹ 425 / Piece", moq: 20, featured: true },
-  { id: "sg-009", slug: "silver-stainless-steel-container-set", name: "Silver Stainless Steel Container Set", category: "Storage", tagline: "Textured canisters, set of four.", description: "SS 202 round storage container set of four for pantry and kitchen ranges, 1 L to 3 L, textured finish, silver.", image: C, specs: { material: "Stainless Steel 202", capacity: "1 L – 3 L", finish: "Textured", dimensions: "Set of 4" }, price: "₹ 335 / Set", moq: 30, featured: false },
-  { id: "sg-010", slug: "stainless-steel-chocolate-box", name: "Stainless Steel Chocolate Box", category: "Storage", tagline: "Airtight 600 ml round box.", description: "Round airtight stainless steel box, 600 ml, freezer and microwave safe, silver finish. Ideal for retail and gifting ranges.", image: C, specs: { material: "Stainless Steel", capacity: "600 ml", finish: "Silver" }, price: "₹ 190 / Piece", moq: 50, featured: false },
-  { id: "sg-011", slug: "stainless-steel-makhan-pot", name: "Stainless Steel Makhan Pot", category: "Storage", tagline: "Round makhan pot with lid.", description: "Medium round stainless steel makhan pot with lid, oven safe, silver finish. Made in India.", image: C, specs: { material: "Stainless Steel", finish: "Silver", dimensions: "Medium" }, price: "₹ 270 / Kg", moq: 50, featured: false },
-  { id: "sg-012", slug: "stainless-steel-bhigona", name: "Stainless Steel Bhigona", category: "Storage", tagline: "5 L rust-proof bhigona.", description: "5 L round stainless steel bhigona for kitchen storage, rust proof, Jindal coil, without copper base. Made in India.", image: C, specs: { material: "Stainless Steel (Jindal Coil)", capacity: "5 L", finish: "Silver" }, price: "₹ 330 / Kg", moq: 50, featured: false },
-  { id: "sg-013", slug: "stainless-steel-belly-clip-tiffin", name: "Stainless Steel Belly Clip Tiffin", category: "Storage", tagline: "Two-compartment clip tiffin.", description: "Round stainless steel belly clip tiffin with two containers / compartments, 400 ml. Compact and leak-resistant.", image: C, specs: { material: "Stainless Steel", capacity: "400 ml", dimensions: "2 compartments" }, price: "₹ 275 / Kg", moq: 50, featured: false },
-  { id: "sg-014", slug: "shree-gautam-stainless-steel-spice-box", name: "Shree Gautam Stainless Steel Spice Box", category: "Spice Boxes", tagline: "Seven-cup masala dabba with see-through lid.", description: "Classic round spice box with seven inner cups and a spoon, single lid with glass, mirror finish. Best-seller across retail and export channels.", image: S, specs: { material: "Stainless Steel", capacity: "750 g (7 × 75 ml)", finish: "Mirror Finish" }, price: "₹ 250 / Piece", moq: 50, featured: true },
-  { id: "sg-015", slug: "stainless-steel-spice-box", name: "Stainless Steel Spice Box", category: "Spice Boxes", tagline: "Seven-container spice box, 1 litre.", description: "Round stainless steel spice box with seven containers and a spoon, single lid, mirror finish, 1 litre capacity.", image: S, specs: { material: "Stainless Steel", capacity: "1 L (7 × 75 ml)", finish: "Mirror Finish" }, price: "₹ 200 / Piece", moq: 50, featured: false },
-  { id: "sg-016", slug: "stainless-steel-kitchen-spice-box", name: "Stainless Steel Kitchen Spice Box", category: "Spice Boxes", tagline: "Kitchen masala dabba, seven cups.", description: "Round stainless steel kitchen spice box with seven containers and a spoon, single lid, mirror finish, 1 litre.", image: S, specs: { material: "Stainless Steel", capacity: "1 L (7 × 75 ml)", finish: "Mirror Finish" }, price: "₹ 210 / Piece", moq: 50, featured: false },
-  { id: "sg-017", slug: "6-in-1-compartment-plate", name: "6 In 1 Compartment Plate", category: "Thalis", tagline: "Five-compartment thali for hotels and canteens.", description: "SS 202 compartment plate for hospitality and institutional supply. Five compartments, 13-inch, silver finish; a staple for messes and caterers.", image: P, specs: { material: "Stainless Steel 202", finish: "Silver Finish", dimensions: "13 inch · 5 compartments" }, price: "₹ 270 / Kg", moq: 100, featured: true },
-  { id: "sg-018", slug: "stainless-steel-bhojan-thali", name: "Stainless Steel Bhojan Thali", category: "Thalis", tagline: "Polished bhojan thali for catering.", description: "Multi-compartment bhojan thali with a polished, food-safe finish for catering and canteen supply. Dishwasher safe, made in India.", image: P, specs: { material: "Stainless Steel", finish: "Polished" }, price: "₹ 270 / Kg", moq: 50, featured: false },
-  { id: "sg-019", slug: "ss-bhojan-thali", name: "SS Bhojan Thali", category: "Thalis", tagline: "32-gauge bhojan thali, five compartments.", description: "Durable multi-compartment bhojan thali, 32 gauge, (11 × 13) inches, five compartments, polished finish - built for catering.", image: P, specs: { material: "Stainless Steel", gauge: "32 gauge", finish: "Polished", dimensions: "(11 × 13) inch" }, price: "₹ 270 / Kg", moq: 50, featured: false },
-  { id: "sg-020", slug: "stainless-steel-serving-bowl-set", name: "Stainless Steel Serving Bowl Set", category: "Serveware", tagline: "Three-piece serving set, glossy finish.", description: "Graduated 3-piece serving bowl / handi set with a glossy finish for table service and gifting ranges (300 / 450 / 600 ml).", image: IMG_BOWL, specs: { material: "Stainless Steel", capacity: "300 / 450 / 600 ml", finish: "Glossy", dimensions: "3-piece set" }, price: "₹ 160 / Set", moq: 50, featured: true },
-  { id: "sg-021", slug: "stainless-steel-bowls", name: "Stainless Steel Bowls", category: "Serveware", tagline: "Everyday steel serving bowls.", description: "Classic stainless steel serving bowls with a mirror finish for table and catering use. Rolled rim, stackable, rust-proof.", image: IMG_BOWL, specs: { material: "Stainless Steel", finish: "Mirror" }, moq: 100, featured: false },
+  {
+    id: "sg-001",
+    slug: "tri-ply-stainless-steel-saucepan",
+    name: "Tri Ply Stainless Steel Saucepan",
+    category: "Cookware",
+    tagline: "Triply saucepan with a long wire handle.",
+    description:
+      "Triply stainless steel saucepan - steel bonded over an aluminium core over steel for even, edge-to-edge heat. Single long wire handle, mirror-finished body with a rolled rim. Induction compatible and food-grade.",
+    image: IMG_SAUCEPAN,
+    specs: {
+      material: "Stainless Steel (Triply)",
+      gauge: "2.5 mm",
+      capacity: "1.5 L",
+      finish: "Mirror Finish",
+      dimensions: "14 / 16 / 18 cm",
+    },
+    price: "~ ₹ 400 / Piece",
+    moq: 50,
+    featured: true,
+  },
+  {
+    id: "sg-002",
+    slug: "tri-ply-stainless-steel-tadka-pan",
+    name: "Tri Ply Stainless Steel Tadka Pan",
+    category: "Cookware",
+    tagline: "Deep triply tadka pan, single wire handle.",
+    description:
+      "Deep triply tadka / tempering pan with a single long wire handle and rolled rim. Three-layer bonded construction (steel-aluminium-steel) heats fast and evenly - ideal for tempering, frying and small-batch cooking. Induction compatible.",
+    image: IMG_FRYPAN,
+    specs: {
+      material: "Stainless Steel (Triply)",
+      gauge: "2.5 mm",
+      capacity: "1 L",
+      finish: "Mirror Finish",
+      dimensions: "16 / 18 / 20 cm",
+    },
+    price: "~ ₹ 450 / Piece",
+    moq: 50,
+    featured: false,
+  },
+  {
+    id: "sg-003",
+    slug: "gautam-tri-ply-kadai",
+    name: "Gautam Tri Ply Kadai",
+    category: "Cookware",
+    tagline: "Branded triply kadai with twin loop handles.",
+    description:
+      "Signature Gautam triply kadai with two riveted loop handles for a secure carry. Deep round bowl in bonded steel-aluminium-steel for even heat and efficient fuel use. Mirror-finished, induction compatible and food-grade.",
+    image: IMG_KADAI,
+    specs: {
+      material: "Stainless Steel (Triply)",
+      capacity: "2 L – 4 L",
+      finish: "Mirror Finish",
+      dimensions: "24 / 26 / 28 cm",
+    },
+    price: "~ ₹ 500 / Piece",
+    moq: 50,
+    featured: true,
+  },
+  {
+    id: "sg-004",
+    slug: "tri-ply-stainless-steel-shallow-kadai",
+    name: "Tri Ply Stainless Steel Shallow Kadai",
+    category: "Cookware",
+    tagline: "Shallow triply kadai, twin loop handles.",
+    description:
+      "Wide, shallow triply kadai with two loop side handles - suited to shallow frying, sautéing and serving. Bonded three-layer base for even heating; mirror-finished body, induction compatible.",
+    image: IMG_KADAI_SHALLOW,
+    specs: {
+      material: "Stainless Steel (Triply)",
+      capacity: "1.5 L – 3 L",
+      finish: "Mirror Finish",
+      dimensions: "24 / 26 cm",
+    },
+    price: "~ ₹ 450 / Piece",
+    moq: 50,
+    featured: false,
+  },
+  {
+    id: "sg-005",
+    slug: "triply-stainless-steel-casserole",
+    name: "Triply Stainless Steel Casserole",
+    category: "Cookware",
+    tagline: "Two-handled triply tope, canteen-grade.",
+    description:
+      "Food-grade triply casserole / tope with two riveted side handles - one loop and one long stay-cool handle - for a secure carry. Deep round body in bonded steel-aluminium-steel for even heating. Offered as a graduated set of four.",
+    image: IMG_TOPE,
+    specs: {
+      material: "Stainless Steel (Triply)",
+      capacity: "1.5 L – 5 L",
+      finish: "Mirror Finish",
+      dimensions: "Set of 4",
+    },
+    price: "~ ₹ 450 / Piece",
+    moq: 50,
+    featured: true,
+  },
+  {
+    id: "sg-006",
+    slug: "tri-ply-tope-24cm",
+    name: "Tri Ply Tope 24cm",
+    category: "Cookware",
+    tagline: "24 cm triply tope / patila, straight-walled.",
+    description:
+      "Straight-walled triply tope (patila) in a 24 cm size with a rolled rim and mirror-finished body. Three-layer bonded construction (steel-aluminium-steel) for even heating; works on all stovetops including induction. Made by Shree Gautam Enterprises.",
+    image: IMG_TRIPLY,
+    specs: {
+      material: "Stainless Steel (Triply)",
+      capacity: "5 L",
+      finish: "Mirror Finish",
+      dimensions: "24 cm",
+    },
+    price: "~ ₹ 450 / Piece",
+    moq: 50,
+    featured: false,
+  },
+  {
+    id: "sg-007",
+    slug: "stainless-steel-serving-bowl",
+    name: "Stainless Steel Serving Bowl",
+    category: "Serveware",
+    tagline: "Deep steel serving / mixing bowl.",
+    description:
+      "Deep stainless steel serving and mixing bowl with a rolled rim and mirror finish - equally at home on the table or in prep. Rust-proof, stackable and dishwasher safe.",
+    image: IMG_BOWL,
+    specs: {
+      material: "Stainless Steel",
+      capacity: "1.5 L",
+      finish: "Mirror Finish",
+      dimensions: "20 / 22 / 24 cm",
+    },
+    price: "~ ₹ 160 / Piece",
+    moq: 100,
+    featured: false,
+  },
 ];

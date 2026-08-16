@@ -1,6 +1,6 @@
 import Reveal from "@/components/ui/Reveal";
 
-/** Placeholder testimonials - swap for real distributor/retailer quotes. */
+/** Placeholder testimonials -swap for real distributor/retailer quotes. */
 const QUOTES = [
   {
     quote:
@@ -10,7 +10,7 @@ const QUOTES = [
   },
   {
     quote:
-      "They handled our private-label run end to end - stamping, packaging, dispatch. Zero rejections on delivery.",
+      "They handled our private-label run end to end -stamping, packaging, dispatch. Zero rejections on delivery.",
     author: "Retail Brand Partner",
     location: "Maharashtra",
   },
