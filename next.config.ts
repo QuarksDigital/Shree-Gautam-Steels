@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       // Product photography (IndiaMART image CDN).
       { protocol: "https", hostname: "**.imimg.com", pathname: "/**" },
+      // Own product photography served from jsDelivr (GitHub-backed CDN).
+      { protocol: "https", hostname: "cdn.jsdelivr.net", pathname: "/gh/**" },
       // Craft-story process imagery.
       {
         protocol: "https",
