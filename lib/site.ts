@@ -84,6 +84,16 @@ export const SITE = {
   },
 } as const;
 
+/**
+ * Downloadable product catalogue (static PDF in /public/catalogue).
+ * Regenerate the PDF whenever the product range in lib/products.ts changes.
+ */
+export const CATALOGUE = {
+  href: "/catalogue/shree-gautam-enterprises-catalogue.pdf",
+  downloadName: "Shree-Gautam-Enterprises-Catalogue-2026-27.pdf",
+  label: "Download Catalogue (PDF)",
+} as const;
+
 /** Brand palette mirrored from globals.css, for use in next/og images. */
 export const BRAND = {
   paper: "#fafaf8",

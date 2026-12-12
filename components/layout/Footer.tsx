@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACT } from "@/lib/contact";
-import { SITE } from "@/lib/site";
+import { CATALOGUE, SITE } from "@/lib/site";
 
 const NAV = [
   { label: "Craft", href: "/#craft" },
@@ -53,6 +53,15 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={CATALOGUE.href}
+                  download={CATALOGUE.downloadName}
+                  className="text-sm text-steel-300 underline underline-offset-4 transition-colors hover:text-paper"
+                >
+                  {CATALOGUE.label}
+                </a>
+              </li>
             </ul>
           </nav>
 

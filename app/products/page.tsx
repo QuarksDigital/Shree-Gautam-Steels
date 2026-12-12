@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import ProductGrid from "@/components/sections/ProductGrid";
 import JsonLd from "@/components/seo/JsonLd";
 import { getProducts } from "@/lib/product-service";
-import { SITE } from "@/lib/site";
+import { CATALOGUE, SITE } from "@/lib/site";
 import {
   breadcrumbSchema,
   graph,
@@ -103,6 +103,14 @@ export default async function ProductsPage() {
                 </div>
               ))}
             </dl>
+
+            <a
+              href={CATALOGUE.href}
+              download={CATALOGUE.downloadName}
+              className="mt-12 inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink px-7 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
+            >
+              {CATALOGUE.label} <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </section>
 
@@ -128,12 +136,21 @@ export default async function ProductsPage() {
                 respond with a quotation and lead times.
               </p>
             </div>
-            <Link
-              href="/#enquiry"
-              className="inline-flex h-14 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-8 text-sm font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              Request a Quote <span aria-hidden="true">→</span>
-            </Link>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={CATALOGUE.href}
+                download={CATALOGUE.downloadName}
+                className="inline-flex h-14 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-ink px-8 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
+              >
+                Download Catalogue <span aria-hidden="true">↓</span>
+              </a>
+              <Link
+                href="/#enquiry"
+                className="inline-flex h-14 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-8 text-sm font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                Request a Quote <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
         </section>
       </main>
